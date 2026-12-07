@@ -210,6 +210,7 @@ java -jar gateway-service/target/gateway-service-0.0.1-SNAPSHOT.jar
 ## Historique du dépôt de configuration TP7 (`git log --oneline`)
 
 ```text
+d3de2a3 Passer au modele gemini-3.5-flash-lite
 952e296 Serveurs MCP derriere la passerelle en mode STATELESS
 8feea3b Remettre traces Spring AI a INFO
 b65528a Activer traces DEBUG Spring AI
@@ -409,5 +410,25 @@ java -jar gateway-service/target/gateway-service-0.0.1-SNAPSHOT.jar
   - `spring.ai.google.genai.chat.model`, `temperature`, `spring.ai.mcp.client.streamable-http.connections.*` (`url`, `endpoint`), `type`, `toolcallback.enabled` → **nécessitent un redémarrage** (`ChatClient` et connexions MCP ouverts au démarrage).
   - `logging.level.org.springframework.ai` → **appliquée par simple `POST /actuator/refresh`**.
 - **Clé `GEMINI_API_KEY` :** **ne doit jamais figurer dans le dépôt** (reste en variable d'environnement lue par le fichier local).
+
+---
+
+## Captures d'écran finales (TP7)
+
+1. **Tableau de bord Eureka (`http://localhost:8761/`) — 5 services enregistrés**  
+   ![Eureka 5 services TP7](tp7/captures/01_eureka_5_services.png)
+
+2. **`assistant-service` (`8090`) — `GET /outils` (7 outils MCP découverts)**  
+   ![Swagger assistant GET outils](tp7/captures/02_swagger_assistant_outils.png)
+
+3. **`assistant-service` (`8090`) — `GET /chat` : « Combien font 8 plus 2 ? »**  
+   ![Swagger assistant GET chat calcul](tp7/captures/03_swagger_assistant_chat_calcul.png)
+
+4. **`assistant-service` (`8090`) — `GET /chat` : « Enregistre dans l'historique la somme de 8 et 2 » (MCP + gRPC)**  
+   ![Swagger assistant GET chat enregistre](tp7/captures/04_swagger_assistant_chat_enregistre.png)
+
+5. **`assistant-service` (`8090`) — `GET /chat` : « Et maintenant, multiplie le resultat de la premiere par 3 » (mémoire `ChatMemory`)**  
+   ![Swagger assistant GET chat memoire](tp7/captures/05_swagger_assistant_chat_memoire.png)
+
 
 
