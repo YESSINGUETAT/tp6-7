@@ -183,3 +183,23 @@ java -jar gateway-service/target/gateway-service-0.0.1-SNAPSHOT.jar
 **12. Comparaison du trajet `POST :8888/historique-service/operations` (TP4 vs TP6)**  
 - **Segment qui a changé :** uniquement le tronçon interne **`historique-service` → `calcul-service`**, passé de **HTTP/1.1 + REST (`@FeignClient` + texte)** à **HTTP/2 + gRPC (Protobuf binaire)**.
 - **Segments inchangés visibles du client :** l'entrée `Client → gateway-service` et `gateway-service → historique-service` restent strictement identiques en **HTTP/1.1 + REST/JSON**, avec les mêmes URI, statuts HTTP et corps JSON.
+
+---
+
+## Captures d'écran finales
+
+1. **Eureka (`http://localhost:8761/eureka/apps/CALCUL-SERVICE`) — Métadonnées `grpc.port` (`9091` et `9093`)**  
+   ![Eureka CALCUL-SERVICE metadata grpc.port](captures/01_eureka_grpc_metadata.png)
+
+2. **`historique-service` (`8082`) — `POST /operations` (`201`, calcul via gRPC)**  
+   ![Swagger historique POST operations 201](captures/02_swagger_historique_post_201.png)
+
+3. **`historique-service` (`8082`) — `POST /operations` (`400`, `INVALID_ARGUMENT` division par 0)**  
+   ![Swagger historique POST division par 0](captures/03_swagger_historique_div0_400.png)
+
+4. **`historique-service` (`8082`) — `POST /operations` (`400`, limite `2000` en gRPC)**  
+   ![Swagger historique POST hors limite 2000](captures/04_swagger_historique_limite_400.png)
+
+5. **`calcul-service` (`8081`) — `GET /calcul/somme?a=2&b=3` (`200`, API REST intacte)**  
+   ![Swagger calcul REST somme 2+3](captures/05_swagger_calcul_rest_intact.png)
+
